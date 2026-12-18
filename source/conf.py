@@ -123,7 +123,8 @@ latex_elements = {
     'papersize' : 'a4paper',
     'pointsize' : '11pt',
     'extraclassoptions' : 'UTF8,oneside,punct=CCT',
-    'preamble'  : r'\input{zdem_style.sty}',
+    # 封面和页眉的版本号取自上面的 version，只需在一处修改
+    'preamble'  : r'\newcommand{\ZDEMDOCVERSION}{%s}' % version + '\n' + r'\input{zdem_style.sty}',
     'figure_align' : 'H',
     'geometry'  : r'\usepackage[top=3.0cm, bottom=2.0cm, left=3.5cm, right=2.5cm]{geometry}',
     # customized tableofcontents

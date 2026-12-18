@@ -105,7 +105,9 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
   - `GEN grid idmin ...`（gen.rst 只写了 `GEN NUM`）
 - 待作者确认：wall.rst 写“墙为一个射线，射线仅左边受力”，与 updatelog V2.1 的“墙默认为双面受力墙”矛盾，暂时不改。
 - 待作者确认：license.rst 的协议标题仍是“ZDEM 2.1 用户使用协议 / 2021-06-17”（属于协议文本，没有随版本号改动）。
-- 手册版本号统一为 2.2：修改 `conf.py` 的 `version`/`rst_prolog`、`index.rst` 标题、`license.rst` 正文，并在 `updatelog.rst` 中补充记录。
+- 当前仓库版本为 **v2.2**。升级版本时要修改 `conf.py` 的 `version` 和 `rst_prolog`、`index.rst` 标题、`license.rst` 正文，并在 `updatelog.rst` 中补充记录。
+  PDF 封面（`v2.2`）、页眉（`ZDEM 2.2`）和 PDF 元数据标题都通过 `conf.py` 的 preamble 定义的 `\ZDEMDOCVERSION` 自动跟随 `version`，不要再在 `zdem_style.sty` 里写死版本号。
+  线上路径 `/2.x/`（deploy.yml 中的 `ZDEM_DOC_VERSION`、README 徽章）表示 2.x 系列，不随小版本号变化。
 - PDF/zip 文件名由 Makefile 的 `DOCNAME = zdem_doc` 决定，`conf.py` 的 `latex_documents`、`menu_links` 和 `deploy.yml` 要与它保持一致。
 - `layout.html` 曾在 HTML 注释中携带 gitalk 的 clientSecret（注释也会输出到每个页面）。不要在模板里写任何密钥。
 - `gallery.tmpl` 中的 `script` 分支是从 GMT_docs 继承来的（依赖 `gmtplot-<md5>` 标签），本项目没有用到；新增图库条目请用 `image` + `target`。
