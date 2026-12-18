@@ -29,16 +29,35 @@ source/
 
 ```bash
 pip install -r requirements.txt            # 或 conda env create -f environment.yml，然后再 pip install -r requirements.txt
+uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt   # 本机推荐：Makefile 会自动使用 .venv/bin/sphinx-build
 make dirhtml                               # 线上使用的 HTML，输出到 build/dirhtml/
 make html                                  # 普通 HTML，输出到 build/html/
-make pdf                                   # 需要 tectonic，输出到 build/zdem_doc.pdf（与 CI 一致）
-make latexpdf                              # 本机 XeLaTeX，输出到 build/latex/zdem_doc.pdf
+make pdf                                   # 用 tectonic 排版，输出到 build/zdem_doc.pdf（与 CI 一致，推荐）
+make latexpdf                              # 用本机 TeX Live 的 latexmk + xelatex 排版，输出到 build/latex/zdem_doc.pdf
+make optimize_pdf                          # 先 make pdf，再用 ghostscript（gs）压缩 PDF 体积，CI 部署时使用
 make linkcheck                             # 检查外部链接
 make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工作区
 ```
 
 改完以后的“测试”：用 `make dirhtml` 构建，要求 **0 个 WARNING**（Makefile 已带 `-n` nitpicky）。
 改了数学公式或表格时，再跑一次 `make pdf`，然后在日志里 grep `Missing character`，结果应该是空的。
+
+### 两种 PDF 构建方式
+
+两种方式都是先由 Sphinx 生成 `build/latex/zdem_doc.tex`，区别只在于用哪个引擎把 `.tex` 排成 PDF：
+
+| | `make pdf` | `make latexpdf` |
+|---|---|---|
+| 来源 | 本项目 Makefile 自定义的目标 | Sphinx 自带的目标 |
+| 排版引擎 | [tectonic](https://tectonic-typesetting.github.io/)（内核与 XeLaTeX 相同） | `latexmk` + `xelatex`（`conf.py` 中 `latex_engine = "xelatex"`） |
+| 本机要求 | 一个 tectonic 可执行文件，缺少的宏包和字体在首次编译时自动联网下载并缓存 | 完整的 TeX Live，以及 ctex、xeCJK、中文字体等宏包（见 `scripts/setup-latex.sh`） |
+| 输出 | `build/zdem_doc.pdf` | `build/latex/zdem_doc.pdf` |
+| 使用者 | GitHub Actions（deploy.yml 中的 `setup-tectonic` + `make pdf optimize_pdf`） | 本机已经装了 TeX Live 的人 |
+
+- 默认用 `make pdf`：它和线上部署是同一条路径，本地通过基本意味着 CI 也能通过。
+  本机目前没有 xelatex，所以 `make latexpdf` 跑不起来。
+- 安装 tectonic：`conda install -c conda-forge tectonic`，或者从 GitHub Releases 下载单个二进制文件放进 `PATH`。
+- 第一次运行 `make pdf` 需要联网下载宏包，比较慢，之后会走缓存。
 
 ## 依赖版本（有意锁定）
 

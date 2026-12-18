@@ -2,7 +2,8 @@
 #
 
 # You can set these variables from the command line.
-SPHINXBUILD   = sphinx-build
+# 优先使用仓库内 .venv 中的 sphinx-build（如存在），否则用 PATH 中的
+SPHINXBUILD   ?= $(if $(wildcard .venv/bin/sphinx-build),.venv/bin/sphinx-build,sphinx-build)
 SPHINXOPTS    = -j auto -n
 SOURCEDIR     = source
 BUILDDIR      = build

@@ -39,14 +39,22 @@ pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
   firefox build/html/index.html &
   ```
 
-- PDF版（需要 [tectonic](https://tectonic-typesetting.github.io/)，与 CI 一致）
+- PDF版
+
+  两种方式都是先由 Sphinx 生成 `.tex`，区别在于用哪个引擎排版成 PDF：
+
+  | 命令 | 排版引擎 | 本机要求 | 输出 |
+  |---|---|---|---|
+  | `make pdf`（推荐，与线上部署一致） | [tectonic](https://tectonic-typesetting.github.io/) | 只需一个 tectonic 可执行文件，缺少的 LaTeX 宏包首次编译时自动下载 | `build/zdem_doc.pdf` |
+  | `make latexpdf` | `latexmk` + `xelatex` | 完整的 TeX Live 及 ctex、xeCJK、中文字体等宏包（见 `scripts/setup-latex.sh`） | `build/latex/zdem_doc.pdf` |
 
   ```bash
-  make pdf
+  conda install -c conda-forge tectonic   # 或从 GitHub Releases 下载单个二进制文件放进 PATH
+  make pdf                                # 首次运行需联网下载宏包，较慢
   evince build/zdem_doc.pdf &
   ```
 
-  也可以用本机的 XeLaTeX：`make latexpdf`，输出为 `build/latex/zdem_doc.pdf`。
+  `make optimize_pdf` 会在 `make pdf` 之后用 ghostscript（`gs`）压缩 PDF 体积，线上部署使用的就是这个命令。
 
 - 详细过程见 https://github.com/geovbox/zdem_doc/wiki
 
