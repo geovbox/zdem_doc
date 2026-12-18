@@ -8,6 +8,7 @@
 import os
 import sys
 import datetime
+import json
 sys.path.insert(0, os.path.abspath('_extensions'))
 
 # -- General configuration ------------------------------------------------
@@ -70,6 +71,10 @@ html_theme_options = {
     'sticky_navigation': False,
 }
 
+# 手册各版本列表，仓库根目录的 versions.json 是唯一来源（部署时也会发布到站点根目录）
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'versions.json'), encoding='utf-8') as fp:
+    doc_versions = json.load(fp)
+
 # set site url of the image gallery for different use cases
 if os.getenv("GITHUB_ACTIONS"):  # Build by GitHub Actions
     siteurl_for_gallery = f"https://doc.geovbox.com/{version}"
@@ -92,13 +97,13 @@ html_context = {
         # Passed to sphinxcontrib.datatemplates
     "siteurl": siteurl_for_gallery,
     "basedir": basedir_for_gallery,
-    #'versions': ['2.0', '1.4'],
-    'versions': ['2.0'],
+    # 侧栏版本切换的后备列表（线上优先读取站点根目录的 /versions.json）
+    'doc_versions': doc_versions,
     
      "menu_links": [
         (
             '<i class="fa fa-download fa-fw"></i> PDF版本手册',
-            "https://doc.geovbox.com/2.x/zdem_doc.pdf",
+            f"https://doc.geovbox.com/{version}/zdem_doc.pdf",
         ),
         (
             '<i class="fa fa-globe fa-fw"></i> 官网',

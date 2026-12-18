@@ -1,13 +1,13 @@
 # ZDEM 手册（zdem_doc）
 
 二维离散元构造模拟软件 ZDEM 的中文用户手册，用 Sphinx（reStructuredText）编写。
-线上地址 https://doc.geovbox.com/2.x/ （`latest` 是指向 `2.x` 的符号链接），PDF 为 `zdem_doc.pdf`。
+线上按版本分目录：`/2.4beta/`（开发版，`latest` 指向它）、`/2.2/`（稳定版，已冻结）、`/1.4/`（旧版）。每个版本目录下的 PDF 都是 `zdem_doc.pdf`。
 
 ## 项目结构
 
 ```
 source/
-  conf.py              Sphinx 配置；手册版本号（version、rst_prolog 中的 |zdem_latest_release|）在这里统一维护
+  conf.py              Sphinx 配置；手册版本号 version（决定部署目录、标题、PDF 封面）和 rst_prolog 中的软件版本 |zdem_latest_release| 在这里维护
   index.rst            首页 + 总目录（toctree）
   introduction.rst  use/  push/  clac/  struct/  strainstress/  cmd/  theory/  ...  各章节
   cmd/*.rst            命令参考，每个命令一页（ball、gline、prop、range、zdem、zdem2jpg、zdemss …）
@@ -15,12 +15,13 @@ source/
   strainstress/        应力应变处理流程（含 Slurm 作业脚本 job*.sh）
   clac/                提交计算（Slurm、DeepSeek Harness + DSH-SLOP）
   gallery/             图库：gallery.yaml + _templates/gallery.tmpl，由 sphinxcontrib.datatemplates 渲染
-  _templates/          layout.html（侧栏外部链接、Bing 站内搜索、百度统计）、gallery.tmpl
+  _templates/          layout.html（侧栏外部链接、Bing 站内搜索、百度统计）、versionswitcher.html（版本下拉框）、gallery.tmpl
   _extensions/         templatebridge.py：给 Jinja2 增加 filemd5 过滤器（conf.py 中 template_bridge 启用）
   _static/custom.css   通过 html_css_files 加载
   zdem_style.sty       LaTeX/PDF 样式
-.github/workflows/     deploy.yml（推送 master 后构建并部署到 gh-pages）、preview-pr.yml、check-links.yml
+.github/workflows/     deploy.yml（推送 master 或 v* 标签后构建并按版本部署到 gh-pages）、preview-pr.yml、check-links.yml
 .readthedocs.yaml      RTD 预览，使用 environment.yml
+versions.json          侧栏版本切换列表（唯一来源）：conf.py 构建时读入作为后备，master 部署时发布到站点根目录
 ```
 
 目录名中的拼写（`clac`、`ex3_syn_sedimentaion`、`updatepostion`）已经是线上 URL 的一部分，不要改名。
@@ -74,7 +75,7 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 
 - `sphinx-design==0.5.0`，因此要求 `sphinx<8`；conf.py 中 `sphinxsetup` 的 `iconpackage` 选项要求 `sphinx>=7.4`。gallery.tmpl 用的是旧的 `+++` 卡片页脚语法，0.5.0 下没有警告；
   以后如果升级 sphinx-design（≥0.6 会提示 `design.card_legacy`），要同时把 `+++` 改成 `card-footer`。
-- `sphinx_rtd_theme<3`：layout.html 的 `sidebartitle` 块用到了 2.x 的 `theme_display_version`。
+- `sphinx_rtd_theme<3`：layout.html 覆盖的 `sidebartitle` 块是按 rtd-theme 2.x 的模板结构写的。
 - `requirements.txt` 和 `environment.yml` 要保持一致，CI 两个都会安装。
 - 中文搜索依赖 `jieba`，CJK 空格处理依赖 `sphinx-cjkspace`。
 
@@ -98,6 +99,29 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 
 - **命令关键字、命令行选项以 ZDEM 程序的实际实现为准**：发现疑似拼写错误时，先问作者再改，不要直接“纠正”。
   已确认：gline 用 `CRATIO`，zdem 用 `--strain-stress`，zdemss 用 `--showlabel`。
+- PDF/zip 文件名由 Makefile 的 `DOCNAME = zdem_doc` 决定，`conf.py` 的 `latex_documents`、`menu_links` 和 `deploy.yml` 要与它保持一致。
+- `layout.html` 曾在 HTML 注释中携带 gitalk 的 clientSecret（注释也会输出到每个页面）。不要在模板里写任何密钥。
+- `gallery.tmpl` 中的 `script` 分支是从 GMT_docs 继承来的（依赖 `gmtplot-<md5>` 标签），本项目没有用到；新增图库条目请用 `image` + `target`。
+- `push.py` 等示例脚本使用 `.py` 扩展名，但内容是 ZDEM 命令脚本，不能用 Python 运行。
+
+## 版本与发布
+
+- **v2.2 已冻结**：对应 git 标签 `v2.2`，线上 `/2.2/`。master 上持续开发 **2.4beta**，线上 `/2.4beta/`，`latest` 指向它。
+- 手册版本只在 `conf.py` 的 `version` 一处修改。首页标题（`index.rst` 中的 `|version|`）、PDF 封面、页眉、元数据标题、
+  侧栏下拉框的当前项、部署目录都会自动跟随，不要在其他地方写死版本号。
+  `rst_prolog` 中的 `|zdem_latest_release|` 是 ZDEM **软件**的最新发布版本，和手册版本是两回事。
+- 部署（`.github/workflows/deploy.yml`，所有部署排队依次执行）：
+  - 推送 master：部署到 `/<version>/`，`latest` 指向它，并把 `versions.json` 发布到站点根目录。
+  - 推送标签 `v<version>`：只更新 `/<version>/`，不动 `latest`。标签名必须与该提交的 `version` 一致，否则部署失败。
+    已冻结的版本需要修正时，在该标签上开分支修改，再打新标签，或者把同名标签移过去后重新推送。
+  - gh-pages 中其他目录原样保留：`1.4/`、`2.0/`，以及不再使用的 `2.x/`（最后一次部署时的旧内容，没有删除，避免外部链接失效）。
+- 发布新版本（例如 2.4 正式版）的步骤：
+  1. 把 `version` 改为 `2.4`。
+  2. 在 `versions.json` 中加入 `2.4`，并按需调整 beta 条目。
+  3. 推送 master，打标签 `v2.4` 并推送。
+  4. 之后继续开发时，再把 `version` 改成下一个 beta。
+- 侧栏版本切换（`_templates/versionswitcher.html`）：线上优先读取 `/versions.json`，这样已冻结的旧版本也能看到新版本；
+  读取失败时使用构建时的列表。切换时尽量停留在同一页面，目标版本没有该页面时跳到该版本首页。
 
 ## 待办（后续修复）
 
@@ -108,10 +132,3 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
   - `GEN grid idmin ...`（gen.rst 只写了 `GEN NUM`）
 - 待作者确认：wall.rst 写“墙为一个射线，射线仅左边受力”，与 updatelog V2.1 的“墙默认为双面受力墙”矛盾，暂时不改。
 - 待作者确认：license.rst 的协议标题仍是“ZDEM 2.1 用户使用协议 / 2021-06-17”（属于协议文本，没有随版本号改动）。
-- 当前仓库版本为 **v2.2**。升级版本时要修改 `conf.py` 的 `version` 和 `rst_prolog`、`index.rst` 标题、`license.rst` 正文，并在 `updatelog.rst` 中补充记录。
-  PDF 封面（`v2.2`）、页眉（`ZDEM 2.2`）和 PDF 元数据标题都通过 `conf.py` 的 preamble 定义的 `\ZDEMDOCVERSION` 自动跟随 `version`，不要再在 `zdem_style.sty` 里写死版本号。
-  线上路径 `/2.x/`（deploy.yml 中的 `ZDEM_DOC_VERSION`、README 徽章）表示 2.x 系列，不随小版本号变化。
-- PDF/zip 文件名由 Makefile 的 `DOCNAME = zdem_doc` 决定，`conf.py` 的 `latex_documents`、`menu_links` 和 `deploy.yml` 要与它保持一致。
-- `layout.html` 曾在 HTML 注释中携带 gitalk 的 clientSecret（注释也会输出到每个页面）。不要在模板里写任何密钥。
-- `gallery.tmpl` 中的 `script` 分支是从 GMT_docs 继承来的（依赖 `gmtplot-<md5>` 标签），本项目没有用到；新增图库条目请用 `image` + `target`。
-- `push.py` 等示例脚本使用 `.py` 扩展名，但内容是 ZDEM 命令脚本，不能用 Python 运行。

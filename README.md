@@ -1,13 +1,15 @@
-# ZDEM 2.x 手册
+# ZDEM 手册
 
 [![Deploy](https://github.com/geovbox/zdem_doc/actions/workflows/deploy.yml/badge.svg)](https://github.com/geovbox/zdem_doc/actions/workflows/deploy.yml)
-[![Documentation version](https://img.shields.io/badge/版本-v2.x-blue.svg)](https://doc.geovbox.com/2.x/)
+[![Stable version](https://img.shields.io/badge/稳定版-v2.2-blue.svg)](https://doc.geovbox.com/2.2/)
+[![Dev version](https://img.shields.io/badge/开发版-v2.4beta-orange.svg)](https://doc.geovbox.com/latest/)
 ![Repository size](https://img.shields.io/github/repo-size/geovbox/zdem_doc)
 [![Sphinx](https://img.shields.io/badge/Powered%20by-Sphinx-orange.svg)](http://www.sphinx-doc.org/)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc/4.0/deed.zh)
 
-[在线阅读](https://doc.geovbox.com/2.x/) |
-[PDF 下载](https://doc.geovbox.com/2.x/zdem_doc.pdf) |
+[在线阅读（v2.2）](https://doc.geovbox.com/2.2/) |
+[PDF 下载（v2.2）](https://doc.geovbox.com/2.2/zdem_doc.pdf) |
+[开发版（latest）](https://doc.geovbox.com/latest/) |
 [文档源码](https://github.com/geovbox/zdem_doc) |
 [ZDEM 官方网站](https://geovbox.com)
 
@@ -74,8 +76,17 @@ pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 ## 版本说明
 
-- 在线阅读： https://doc.geovbox.com/2.x/
-- PDF 下载： https://doc.geovbox.com/2.x/zdem_doc.pdf
+| 版本 | 在线阅读 | PDF |
+|---|---|---|
+| 2.4beta（开发版，持续更新） | https://doc.geovbox.com/latest/ （即 `/2.4beta/`） | https://doc.geovbox.com/latest/zdem_doc.pdf |
+| 2.2（稳定版，已冻结） | https://doc.geovbox.com/2.2/ | https://doc.geovbox.com/2.2/zdem_doc.pdf |
+| 1.4（VBOX，旧版） | https://doc.geovbox.com/1.4/ | |
+
+网页左侧栏顶部的下拉框可以在各版本之间切换，版本列表见仓库根目录的 `versions.json`。
+
+发布方式：
+- 推送到 `master`：构建 `source/conf.py` 中 `version` 对应的版本，部署到 `/<version>/`，并让 `latest` 指向它。
+- 推送标签 `v<version>`（如 `v2.2`）：只构建并部署该版本的目录，不改动 `latest`。
 
 文档的维护可以通过如下方式：
 

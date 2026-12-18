@@ -1,0 +1,54 @@
+{#- 侧栏版本切换下拉框。
+    版本列表优先读取站点根目录的 /versions.json（master 部署时更新），
+    这样已冻结的旧版本（如 2.2）不用重新构建也能看到以后新增的版本；
+    读取失败时（本地预览、PR 预览）使用构建时由 conf.py 读入的 doc_versions。 -#}
+<div class="version-switcher">
+  <select id="version-switcher" aria-label="切换手册版本">
+  {%- for v in doc_versions %}
+    <option value="{{ v.path }}"{% if v.name == version %} selected{% endif %}>{{ v.name }}</option>
+  {%- endfor %}
+  </select>
+</div>
+<script>
+(function () {
+  var current = {{ version|tojson }};
+  var onSite = location.hostname === "doc.geovbox.com";
+  var base = onSite ? "" : "https://doc.geovbox.com";
+  var select = document.getElementById("version-switcher");
+
+  function fill(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    select.innerHTML = "";
+    var found = false;
+    list.forEach(function (v) {
+      var opt = document.createElement("option");
+      opt.value = v.path;
+      opt.textContent = v.name;
+      if (v.name === current) { opt.selected = true; found = true; }
+      select.appendChild(opt);
+    });
+    if (!found) {  // 当前版本不在列表中（如本地构建的其他版本），仍然显示它
+      var opt = document.createElement("option");
+      opt.value = ""; opt.textContent = current; opt.selected = true;
+      select.insertBefore(opt, select.firstChild);
+    }
+  }
+
+  fetch(base + "/versions.json", {cache: "no-cache"})
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(fill)
+    .catch(function () {});
+
+  select.addEventListener("change", function () {
+    if (!select.value) return;
+    var root = base + "/" + select.value + "/";
+    if (!onSite) { location.href = root; return; }
+    // 尽量停留在同一页面：去掉路径的第一段（版本目录或 latest），拼到目标版本下；
+    // 目标版本没有该页面时，跳到目标版本首页
+    var page = root + location.pathname.replace(/^\/[^\/]+\//, "") + location.hash;
+    fetch(page.split("#")[0], {method: "HEAD"})
+      .then(function (r) { location.href = r.ok ? page : root; })
+      .catch(function () { location.href = root; });
+  });
+})();
+</script>

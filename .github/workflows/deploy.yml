@@ -3,21 +3,28 @@
 #
 name: Deploy
 
+# 多版本部署（gh-pages 分支中每个版本一个目录）：
+# - 推送 master：构建 conf.py 中 version 对应的版本（如 2.4beta），
+#   部署到 /<version>/，latest 指向它，并更新站点根目录的 versions.json
+# - 推送标签 v*（如 v2.2）：构建该标签的版本，只更新 /<version>/，不改 latest
+#   （标签名必须与该提交 conf.py 中的 version 一致）
+# - 其他目录（1.4、2.0、2.x、已冻结的版本）原样保留
 on:
-  #pull_request: # enable pull_request for testing
   push:
     branches:
       - master
+    tags:
+      - 'v*'
 
+# 所有部署共用一个队列，依次执行：每次部署都会重写整个 gh-pages 分支，
+# 并行执行会互相覆盖
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  group: deploy-gh-pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      ZDEM_DOC_VERSION: 2.x
 
     defaults:
       run:
@@ -26,6 +33,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Determine documentation version
+        run: |
+          version=$(sed -nE "s/^version = '([^']+)'.*/\1/p" source/conf.py)
+          if [ -z "$version" ]; then echo "::error::无法从 source/conf.py 读取 version"; exit 1; fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+              echo "::error::标签 $GITHUB_REF_NAME 与 conf.py 中的 version=$version 不一致"; exit 1
+            fi
+            echo "UPDATE_LATEST=false" >> "$GITHUB_ENV"
+          else
+            echo "UPDATE_LATEST=true" >> "$GITHUB_ENV"
+          fi
+          echo "ZDEM_DOC_VERSION=$version" >> "$GITHUB_ENV"
+          echo "Deploying version $version (update latest: $([ "$GITHUB_REF_TYPE" = tag ] && echo no || echo yes))"
 
       - name: Setup Micromamba
         uses: mamba-org/setup-micromamba@v2.0.4
@@ -87,9 +109,13 @@ jobs:
           # Replace the old documentation with tht new one.
           rm -rvf ${ZDEM_DOC_VERSION}
           cp -rvf ../build/dirhtml/ ${ZDEM_DOC_VERSION}/
-          # let "latest" link to the latest version
-          rm -rfv latest
-          ln -sfv ${ZDEM_DOC_VERSION} latest
+          if [ "$UPDATE_LATEST" = "true" ]; then
+            # let "latest" link to the version being developed on master
+            rm -rfv latest
+            ln -sfv ${ZDEM_DOC_VERSION} latest
+            # version list for the sidebar version switcher of all versions
+            cp -v ../versions.json versions.json
+          fi
           cd ..
 
       - name: Deploy the HTML documentation to gh-pages
