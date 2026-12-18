@@ -24,7 +24,7 @@
 Slurm 作业调度系统
 ==================
 
-`并行超算云 <https://geovbox.com/hpc/>`_ 安装了该调度系统。
+:ref:`并行超算云 <hpc>` 安装了该调度系统。
 
 SLURM （Simple Linux Utility for Resource Management）是一种可扩展的工作负载管理器，已被全世界的国家超级计算机中心广泛采用。 它是免费且开源的，根据GPL通用公共许可证发行。
 
