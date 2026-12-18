@@ -8,10 +8,10 @@
 import os
 import sys
 import datetime
-sys.path.insert(0, os.path.abspath('_extension'))
+sys.path.insert(0, os.path.abspath('_extensions'))
 
 # -- General configuration ------------------------------------------------
-needs_sphinx = '1.5.0'
+needs_sphinx = '5.0'
 source_suffix = '.rst'
 source_encoding = 'utf-8-sig'
 nitpicky = True
@@ -51,14 +51,15 @@ rst_prolog = '''
 '''
 
 # -- Options for HTML output ----------------------------------------------
-import sphinx_rtd_theme
 html_theme = 'sphinx_rtd_theme'
-html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 templates_path = ['_templates']
+# 自定义模板桥，为 Jinja2 增加 filemd5 过滤器（gallery.tmpl 使用）
+template_bridge = 'templatebridge.MyTemplateBridge'
 html_title = project
 html_logo = None
 html_favicon = "_static/favicon.ico"
 html_static_path = ['_static']
+html_css_files = ['custom.css']
 html_extra_path = ['CNAME']
 html_last_updated_fmt = u'%Y年%m月%d日'
 html_secnumber_suffix = ' '  # default is '.'
@@ -97,7 +98,7 @@ html_context = {
      "menu_links": [
         (
             '<i class="fa fa-download fa-fw"></i> PDF版本手册',
-            "https://doc.geovbox.com/2.x/ZDEM_docs.pdf",
+            "https://doc.geovbox.com/2.x/zdem_doc.pdf",
         ),
         (
             '<i class="fa fa-globe fa-fw"></i> 官网',
@@ -113,7 +114,7 @@ html_context = {
 # -- Options for LaTeX output ---------------------------------------------
 latex_engine = "xelatex"
 latex_documents = [
-    (master_doc, 'ZDEM_docs.tex', "{} {}".format(project, version), author, 'ctexbook'),
+    (master_doc, 'zdem_doc.tex', "{} {}".format(project, version), author, 'ctexbook'),
 ]
 latex_logo = None
 latex_toplevel_sectioning = 'chapter'

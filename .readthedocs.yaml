@@ -9,9 +9,6 @@ build:
   os: ubuntu-24.04
   tools:
     python: "mambaforge-23.11"
-  jobs:
-    pre_build:
-      - bash scripts/setup-ci.sh
 
 # Build documentation in the "source/" directory with Sphinx
 sphinx:

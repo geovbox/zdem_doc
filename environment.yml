@@ -5,11 +5,12 @@ channels:
 dependencies:
   - gawk
   - myst-parser
-  - sphinx
+  - sphinx>=5,<8
   - sphinx-copybutton
   - sphinx-design=0.5.0
   - sphinx_rtd_theme<3
+  - jieba
   - pip
   - pip:
+    - sphinx-cjkspace
     - sphinxcontrib.datatemplates
-

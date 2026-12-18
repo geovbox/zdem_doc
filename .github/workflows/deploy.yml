@@ -77,12 +77,12 @@ jobs:
           # generate CNAME in the root directory
           echo doc.geovbox.com > CNAME
           # Use the old PDF documentation because the new PDF documentation is not built
-          if [ -e ${ZDEM_DOC_VERSION}/ZDEM_docs.pdf ]; then
-            cp ${ZDEM_DOC_VERSION}/ZDEM_docs.pdf ../build/dirhtml/
+          if [ -e ${ZDEM_DOC_VERSION}/zdem_doc.pdf ]; then
+            cp ${ZDEM_DOC_VERSION}/zdem_doc.pdf ../build/dirhtml/
           fi
           # Use the old HTML zip because the new HTML zip is not built
-          if [ -e ${ZDEM_DOC_VERSION}/ZDEM_docs.zip ]; then
-            cp ${ZDEM_DOC_VERSION}/ZDEM_docs.zip ../build/dirhtml/
+          if [ -e ${ZDEM_DOC_VERSION}/zdem_doc.zip ]; then
+            cp ${ZDEM_DOC_VERSION}/zdem_doc.zip ../build/dirhtml/
           fi
           # Replace the old documentation with tht new one.
           rm -rvf ${ZDEM_DOC_VERSION}
@@ -102,7 +102,7 @@ jobs:
       - name: Build the HMTL zip
         run: |
           make htmlzip
-          mv build/ZDEM_docs.zip deploy/${ZDEM_DOC_VERSION}/
+          mv build/zdem_doc.zip deploy/${ZDEM_DOC_VERSION}/
 
       - name: Setup tectonic
         uses: wtfjoke/setup-tectonic@v3
@@ -110,7 +110,7 @@ jobs:
       - name: Build the PDF
         run: |
           make pdf optimize_pdf
-          cp build/ZDEM_docs.pdf deploy/${ZDEM_DOC_VERSION}/
+          cp build/zdem_doc.pdf deploy/${ZDEM_DOC_VERSION}/
 
       - name: Deploy the PDF documentation to gh-pages
         uses: peaceiris/actions-gh-pages@v4

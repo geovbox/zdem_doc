@@ -6,7 +6,7 @@ SPHINXBUILD   = sphinx-build
 SPHINXOPTS    = -j auto -n
 SOURCEDIR     = source
 BUILDDIR      = build
-DOCNAME       = ZDEM_docs
+DOCNAME       = zdem_doc
 HTML          = dirhtml
 
 # Put it first so that "make" without argument is like "make help".
