@@ -1,7 +1,8 @@
 % 文档相关信息
 \newcommand{\ZDEMDOCTITLE}{ZDEM\textbf{参考手册}}   % 文档标题
 \newcommand{\ZDEMDOCAUTHOR}{李长圣}                 % 文档作者
-\providecommand{\ZDEMDOCVERSION}{2.2}         % 文档版本：由 conf.py 的 version 在 preamble 中定义，这里仅为后备值
+\providecommand{\ZDEMDOCVERSION}{2.4}         % 文档版本（页眉、PDF 元数据）：由 conf.py 的 version 在 preamble 中定义，这里仅为后备值
+\providecommand{\ZDEMDOCRELEASE}{\ZDEMDOCVERSION} % 完整版本（仅封面，如 2.4beta）：由 conf.py 的 release 定义
 \newcommand{\ZDEMURL}{https://geovbox.com/}         % 官方网站
 
 % 字体设置
@@ -72,7 +73,7 @@
     \centering
     \vspace*{6cm}
     \Huge{\ZDEMDOCTITLE}\\[0.25cm]
-    \huge{v\ZDEMDOCVERSION}\\[0.5cm]
+    \huge{v\ZDEMDOCRELEASE}\\[0.5cm]
     \href{\ZDEMURL}{\Large{\ZDEMDOCAUTHOR}} \\
     \Large{\today}	\\
     \end{titlepage}

@@ -4,7 +4,7 @@
 name: Deploy
 
 # 多版本部署（gh-pages 分支中每个版本一个目录）：
-# - 推送 master：构建 conf.py 中 version 对应的版本（如 2.4beta），
+# - 推送 master：构建 conf.py 中 version 对应的版本（如 2.4），
 #   部署到 /<version>/，latest 指向它，并更新站点根目录的 versions.json
 # - 推送标签 v*（如 v2.2）：构建该标签的版本，只更新 /<version>/，不改 latest
 #   （标签名必须与该提交 conf.py 中的 version 一致）

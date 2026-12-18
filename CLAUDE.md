@@ -1,7 +1,7 @@
 # ZDEM 手册（zdem_doc）
 
 二维离散元构造模拟软件 ZDEM 的中文用户手册，用 Sphinx（reStructuredText）编写。
-线上按版本分目录：`/2.4beta/`（开发版，`latest` 指向它）、`/2.2/`（稳定版，已冻结）、`/1.4/`（旧版）。每个版本目录下的 PDF 都是 `zdem_doc.pdf`。
+线上按版本分目录：`/2.4/`（开发版，`latest` 指向它）、`/2.2/`（稳定版，已冻结）、`/1.4/`（旧版）。每个版本目录下的 PDF 都是 `zdem_doc.pdf`。
 
 ## 项目结构
 
@@ -106,9 +106,11 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 
 ## 版本与发布
 
-- **v2.2 已冻结**：对应 git 标签 `v2.2`，线上 `/2.2/`。master 上持续开发 **2.4beta**，线上 `/2.4beta/`，`latest` 指向它。
-- 手册版本只在 `conf.py` 的 `version` 一处修改。首页标题（`index.rst` 中的 `|version|`）、PDF 封面、页眉、元数据标题、
-  侧栏下拉框的当前项、部署目录都会自动跟随，不要在其他地方写死版本号。
+- **v2.2 已冻结**：对应 git 标签 `v2.2`，线上 `/2.2/`。master 上持续开发 **2.4**（`release = '2.4beta'`），线上 `/2.4/`，`latest` 指向它。
+- 手册版本号只在 `conf.py` 中修改，分为两个变量，不要在其他地方写死版本号：
+  - `version`（如 `2.4`）：部署目录 `/2.4/`、侧栏下拉框、PDF 页眉、PDF 元数据标题、deploy.yml 的标签校验。
+  - `release`（如 `2.4beta`）：**只**显示在网页首页标题（`index.rst` 中的 `|release|`）和 PDF 封面（`\ZDEMDOCRELEASE`）上。
+    正式发布时把 `release` 改为与 `version` 相同。
   `rst_prolog` 中的 `|zdem_latest_release|` 是 ZDEM **软件**的最新发布版本，和手册版本是两回事。
 - 部署（`.github/workflows/deploy.yml`，所有部署排队依次执行）：
   - 推送 master：部署到 `/<version>/`，`latest` 指向它，并把 `versions.json` 发布到站点根目录。
@@ -116,10 +118,9 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
     已冻结的版本需要修正时，在该标签上开分支修改，再打新标签，或者把同名标签移过去后重新推送。
   - gh-pages 中其他目录原样保留：`1.4/`、`2.0/`，以及不再使用的 `2.x/`（最后一次部署时的旧内容，没有删除，避免外部链接失效）。
 - 发布新版本（例如 2.4 正式版）的步骤：
-  1. 把 `version` 改为 `2.4`。
-  2. 在 `versions.json` 中加入 `2.4`，并按需调整 beta 条目。
-  3. 推送 master，打标签 `v2.4` 并推送。
-  4. 之后继续开发时，再把 `version` 改成下一个 beta。
+  1. 把 `release` 从 `2.4beta` 改为 `2.4`（`version` 已经是 `2.4`）。
+  2. 推送 master，打标签 `v2.4` 并推送，冻结 `/2.4/`。
+  3. 开始下一个版本时，把 `version` 改为新版本号（如 `2.6`）、`release` 改为 `2.6beta`，并在 `versions.json` 中加入 `2.6`。
 - 侧栏版本切换（`_templates/versionswitcher.html`）：线上优先读取 `/versions.json`，这样已冻结的旧版本也能看到新版本；
   读取失败时使用构建时的列表。切换时尽量停留在同一页面，目标版本没有该页面时跳到该版本首页。
 

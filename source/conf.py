@@ -44,8 +44,10 @@ master_doc = 'index'
 project = u'ZDEM手册'
 copyright = '2019 - {}, ZDEM'.format(datetime.date.today().year)
 author = u'李长圣'
-version = '2.4beta'
-release = version
+# version：手册版本号，决定部署目录（/2.4/）、侧栏下拉框、PDF 页眉和 PDF 元数据标题
+# release：完整版本号，只显示在网页首页标题和 PDF 封面上；正式发布时改为与 version 相同
+version = '2.4'
+release = '2.4beta'
 rst_prolog = '''
 .. |zdem_latest_release| replace:: 2.2 
 .. |zdem_latest_release_date| replace:: 2022-05-11
@@ -128,8 +130,10 @@ latex_elements = {
     'papersize' : 'a4paper',
     'pointsize' : '11pt',
     'extraclassoptions' : 'UTF8,oneside,punct=CCT',
-    # 封面和页眉的版本号取自上面的 version，只需在一处修改
-    'preamble'  : r'\newcommand{\ZDEMDOCVERSION}{%s}' % version + '\n' + r'\input{zdem_style.sty}',
+    # 页眉、PDF 元数据标题用 version，封面用 release，均取自上面的定义
+    'preamble'  : (r'\newcommand{\ZDEMDOCVERSION}{%s}' % version + '\n'
+                   + r'\newcommand{\ZDEMDOCRELEASE}{%s}' % release + '\n'
+                   + r'\input{zdem_style.sty}'),
     'figure_align' : 'H',
     'geometry'  : r'\usepackage[top=3.0cm, bottom=2.0cm, left=3.5cm, right=2.5cm]{geometry}',
     # customized tableofcontents

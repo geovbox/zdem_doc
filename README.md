@@ -2,7 +2,7 @@
 
 [![Deploy](https://github.com/geovbox/zdem_doc/actions/workflows/deploy.yml/badge.svg)](https://github.com/geovbox/zdem_doc/actions/workflows/deploy.yml)
 [![Stable version](https://img.shields.io/badge/稳定版-v2.2-blue.svg)](https://doc.geovbox.com/2.2/)
-[![Dev version](https://img.shields.io/badge/开发版-v2.4beta-orange.svg)](https://doc.geovbox.com/latest/)
+[![Dev version](https://img.shields.io/badge/开发版-v2.4-orange.svg)](https://doc.geovbox.com/latest/)
 ![Repository size](https://img.shields.io/github/repo-size/geovbox/zdem_doc)
 [![Sphinx](https://img.shields.io/badge/Powered%20by-Sphinx-orange.svg)](http://www.sphinx-doc.org/)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc/4.0/deed.zh)
@@ -78,7 +78,7 @@ pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 | 版本 | 在线阅读 | PDF |
 |---|---|---|
-| 2.4beta（开发版，持续更新） | https://doc.geovbox.com/latest/ （即 `/2.4beta/`） | https://doc.geovbox.com/latest/zdem_doc.pdf |
+| 2.4（开发版，持续更新） | https://doc.geovbox.com/latest/ （即 `/2.4/`） | https://doc.geovbox.com/latest/zdem_doc.pdf |
 | 2.2（稳定版，已冻结） | https://doc.geovbox.com/2.2/ | https://doc.geovbox.com/2.2/zdem_doc.pdf |
 | 1.4（VBOX，旧版） | https://doc.geovbox.com/1.4/ | |
 

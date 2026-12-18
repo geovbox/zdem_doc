@@ -1,4 +1,4 @@
-ZDEM手册 |version|
+ZDEM手册 |release|
 ##################
 
 欢迎来到 `离散元 <https://geovbox.com>`_ 的世界。
