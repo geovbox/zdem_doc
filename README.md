@@ -48,9 +48,23 @@ pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
   | `make pdf`（推荐，与线上部署一致） | [tectonic](https://tectonic-typesetting.github.io/) | 只需一个 tectonic 可执行文件，缺少的 LaTeX 宏包首次编译时自动下载 | `build/zdem_doc.pdf` |
   | `make latexpdf` | `latexmk` + `xelatex` | 完整的 TeX Live 及 ctex、xeCJK、中文字体等宏包（见 `scripts/setup-latex.sh`） | `build/latex/zdem_doc.pdf` |
 
+  安装 tectonic（Linux x86_64，单个静态可执行文件，不需要 conda 或 root）：
+
   ```bash
-  conda install -c conda-forge tectonic   # 或从 GitHub Releases 下载单个二进制文件放进 PATH
-  make pdf                                # 首次运行需联网下载宏包，较慢
+  mkdir -p ~/.local/bin
+  curl -fsSL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz \
+    | tar xz -C ~/.local/bin
+  tectonic --version        # 应输出 Tectonic 0.17.0
+  ```
+
+  如果提示 `tectonic: command not found`，执行 `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc`。
+  其他安装方式：官方脚本 `curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh`
+  （它会把 `tectonic` 下载到当前目录，需要再 `mv tectonic ~/.local/bin/`）；已经装了 conda 的也可以用 `conda install -c conda-forge tectonic`。
+
+  编译：
+
+  ```bash
+  make pdf                  # 首次运行需联网下载 LaTeX 宏包，较慢
   evince build/zdem_doc.pdf &
   ```
 

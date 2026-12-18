@@ -41,6 +41,7 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 
 改完以后的“测试”：用 `make dirhtml` 构建，要求 **0 个 WARNING**（Makefile 已带 `-n` nitpicky）。
 改了数学公式或表格时，再跑一次 `make pdf`，然后在日志里 grep `Missing character`，结果应该是空的。
+验证 PDF 时要用**全新的 BUILDDIR**（例如 `make pdf BUILDDIR=/tmp/xxx`）。如果复用 dirhtml 留下的 doctrees 缓存，Sphinx 不会重新解析 gallery 等页面，LaTeX builder 下才会出现的错误就被掩盖了。
 
 ### 两种 PDF 构建方式
 
@@ -56,7 +57,14 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 
 - 默认用 `make pdf`：它和线上部署是同一条路径，本地通过基本意味着 CI 也能通过。
   本机目前没有 xelatex，所以 `make latexpdf` 跑不起来。
-- 安装 tectonic：`conda install -c conda-forge tectonic`，或者从 GitHub Releases 下载单个二进制文件放进 `PATH`。
+- 安装 tectonic：本机（Ubuntu 20.04，WSL）**没有 conda**。用 GitHub Releases 的静态二进制文件，已验证 0.17.0 可以运行：
+  ```bash
+  mkdir -p ~/.local/bin
+  curl -fsSL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz \
+    | tar xz -C ~/.local/bin
+  tectonic --version
+  ```
+  `~/.local/bin` 已经在 PATH 中。另一种方式是官方脚本 `curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh`，它会下载到当前目录，需要再移动到 PATH 中。
 - 第一次运行 `make pdf` 需要联网下载宏包，比较慢，之后会走缓存。
 
 ## 依赖版本（有意锁定）

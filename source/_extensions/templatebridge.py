@@ -20,7 +20,9 @@ class MyTemplateBridge(BuiltinTemplateLoader):
     Inherit from the default template bridge and add custom filters.
     """
 
-    def init(self, builder, template_name):
-        super().init(builder, template_name)
+    def init(self, builder, theme=None, dirs=None):
+        # 与 BuiltinTemplateLoader.init 签名保持一致：HTML builder 会传 theme，
+        # 而 sphinxcontrib.datatemplates 在 LaTeX 等无模板的 builder 下只传 builder
+        super().init(builder, theme, dirs)
         # Add custom filters
         self.environment.filters["filemd5"] = _filemd5
