@@ -44,7 +44,7 @@ master_doc = 'index'
 project = u'ZDEM手册'
 copyright = '2019 - {}, ZDEM'.format(datetime.date.today().year)
 author = u'李长圣'
-version = '2.2'
+version = '2.4beta'
 release = version
 rst_prolog = '''
 .. |zdem_latest_release| replace:: 2.2 
