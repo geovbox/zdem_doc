@@ -70,7 +70,7 @@ Linux命令行
     cp a.txt b.txt # 把当前目录下的a.txt复制一份，并命名为b.txt
     cp -r data ../maya # 把当前目录下的data目录复制到上一级目录下的maya 目录中
 
-- 分屏查看文件内容 `more, less <参数> <文件名>`
+- 分屏查看文件内容 ``more, less <参数> <文件名>``
 
 分屏查看文件 ``example.txt`` 的内容。按空格键向下翻页，b向上翻页
 
@@ -84,7 +84,7 @@ Linux命令行
 
 ::
 
-    chmod 755 exaple.txt 
+    chmod 755 example.txt 
 
 .. note::
     更详细的教程请参考 `Linux命令行基本操作知识 <http://www.runoob.com/linux/linux-tutorial.html>`_ 。

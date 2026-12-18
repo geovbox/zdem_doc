@@ -17,7 +17,7 @@ zdem2jpg
 --------
 
 ``--dir=<dir>``
-    指定 ``all_*.dat`` 数据所在目录，``<dir>`` 为 ``all_*.dat`` 所在目录。例如``./data``
+    指定 ``all_*.dat`` 数据所在目录，``<dir>`` 为 ``all_*.dat`` 所在目录。例如 ``./data``
 
 
 可选选项
@@ -66,13 +66,13 @@ zdem2jpg
     显示坐标轴左线框，取值true/false，默认true
 
 ``--rightshow=<bool>``
-    显示坐标轴左线框，取值true/false，默认true
+    显示坐标轴右线框，取值true/false，默认true
 
 ``--bottomshow=<bool>``
-    显示坐标轴左线框，取值true/false，默认true
+    显示坐标轴下线框，取值true/false，默认true
 
 ``--topshow=<bool>``
-    显示坐标轴左线框，取值true/false，默认true
+    显示坐标轴上线框，取值true/false，默认true
 
 ``--wallshow=<bool>``
     显示wall墙，取值true/false，默认true
@@ -84,7 +84,7 @@ zdem2jpg
     显示粘结连接关系，取值true/false，默认false，黑色是没有粘结状态，红色是有粘结拉伸状态，蓝色是有粘结挤压状态
 
 ``--colormap=<str>`` 
-    指定颜色配置文件，格式为10x3的矩阵，对应十个RGB值，默认取值及文件格式见 `颜色表 <https://doc.geovbox.com/latest/color/>`_ ．建议直接制定该文件的绝对路径或者相对路径，如 ``--colormap=/home/zhangsan/MyColorMap.txt`` 或 ``--colormap=./ＭyColorMap.txt`` ．如果仅指定文件名，如 ``--colormap=ＭyColorMap.txt`` ，搜索顺序为 当前目录 > --dir指定的目录 > Home目录．
+    指定颜色配置文件，格式为10x3的矩阵，对应十个RGB值，默认取值及文件格式见 `颜色表 <https://doc.geovbox.com/latest/color/>`_ 。建议直接指定该文件的绝对路径或者相对路径，如 ``--colormap=/home/zhangsan/MyColorMap.txt`` 或 ``--colormap=./MyColorMap.txt`` 。如果仅指定文件名，如 ``--colormap=MyColorMap.txt`` ，搜索顺序为 当前目录 > --dir指定的目录 > Home目录。
 
 
 - 实例 ``zdem2jpg --dir=./data``

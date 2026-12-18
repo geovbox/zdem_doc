@@ -77,7 +77,7 @@ SLURM （Simple Linux Utility for Resource Management）是一种可扩展的工
 
 .. tip::
 
-    `squeue -l` 可以查看作业细节信息
+    ``squeue -l`` 可以查看作业细节信息
 
 取消作业 ``scancel id``
 --------------------------
@@ -99,13 +99,13 @@ SLURM （Simple Linux Utility for Resource Management）是一种可扩展的工
 DeepSeek Harness 提交
 =====================
 
-在 DeepSeek Harness 中安装超算远程连接插件 `DSH-SLOP <https://github.com/zrzrv5/dsh-slop>`_，你就可以使用如下自然语言控制计算任务：
+在 DeepSeek Harness 中安装超算远程连接插件 `DSH-SLOP <https://github.com/demsheng/dsh-slop>`_，你就可以使用如下自然语言控制计算任务：
 
-    .. only:: html
+.. only:: html
 
-       .. figure:: /clac/ZDEM@harness-1提交计算示例11月14日.gif
-          :width: 100%
-          :align: center
+   .. figure:: /clac/ZDEM@harness-1提交计算示例11月14日.gif
+      :width: 100%
+      :align: center
 
   
 
@@ -187,7 +187,7 @@ DeepSeek Harness 提交
 
        安装skill https://github.com/wendaokeliu-sys/ppt-builder
 
-- 安装邮件插件	提示词
+- 安装邮件插件提示词
 
     .. code-block:: text
 
@@ -203,7 +203,7 @@ DeepSeek Harness 提交
 
     |-- test-dsh-slop #设置为 DeepSeek Harness 的工作目录
         |-- slurm.sh
-        |-- syn_erosion.py
+        |-- push.py
 
 ``slurm.sh``
 

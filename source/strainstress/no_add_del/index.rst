@@ -3,7 +3,7 @@
 无沉积剥蚀
 ==========
 
-如果没有沉积和剥蚀过程， ``sbatch jobs.sh`` 提交，应力应变将输出到 ``ex5_detachment/data/ss``。
+如果没有沉积和剥蚀过程， ``sbatch job.sh`` 提交，应力应变将输出到 ``ex5_detachment/data/ss``。
 
 这里采用 ``构造模拟`` 中的 :ref:`detachment` 示例
 

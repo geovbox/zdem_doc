@@ -22,7 +22,7 @@ WALL ID 1, NODES (     10.0 ,  10000.0 ) (     10.0 ,     10.0 ), kn=0e10 ks=0e1
 WALL ID 2, NODES (  40000.0 ,     10.0 ) (  40000.0 ,  10000.0 ), kn=0e10 ks=0e10 fric 0.0 COLOR red
 #在矩形范围内生成颗粒
 GEN NUM 100000 rad discrete 60.0 80.0,  x ( 10.0, 40000.0), y ( 10.0, 10000.0), COLOR black GROUP ball_rand
-#设置颗粒的微观参数　density 密度，firc 摩擦系数，shear 剪切模量，poiss　泊松比，damp 局部阻尼常数，heart　Hertz-Mindlin接触模型
+#设置颗粒的微观参数 density 密度，fric 摩擦系数，shear 剪切模量，poiss 泊松比，damp 局部阻尼常数，hertz Hertz-Mindlin接触模型
 PROP density 2.5e3, fric 0.0, shear 2.9e9, poiss 0.2, damp 0.4, hertz
 #设置时间步及重力加速度
 SET  DT 5e-2,  GRAVITY  0.0,  -9.8 
@@ -41,7 +41,7 @@ CYC 1000
 #输出包含颗粒的[x y r]信息的初始模型 init_xyr.dat
 #EXP init_xyr.dat
 
-#设置bond粘结，使颗粒具有粘聚力，ebmod 杨氏模量，　gbmod 剪切模量，tstrength 抗拉强度，sstrength　聚合强度，　firc 摩擦系数
+#设置bond粘结，使颗粒具有粘聚力，ebmod 杨氏模量，gbmod 剪切模量，tstrength 抗拉强度，sstrength 聚合强度，fric 摩擦系数
 PROP ebmod 2e8 gbmod 2e8  tstrength 2e7 sstrength 4e7 fric 0.3 
 #给地层赋上颜色
 PROP COLOR lg          range y    0.0   500.0

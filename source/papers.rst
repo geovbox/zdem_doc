@@ -28,8 +28,8 @@
 6. `邹玮, 余一欣, 刘金水, 等. 2021. 东海盆地西湖凹陷中央反转构造带发育主控因素及宁波背斜形成过程. 石油学报, 42(02): 176-185. <http://t.cn/A6Vov6Lc>`_
 7. `Xu W, Yin H, Jia D, et al. 2021. Structural Features and Evolution of the Northwestern Sichuan Basin: Insights From Discrete Numerical Simulations. Frontiers in Earth Science, 9: 653395. <https://doi.org/10.3389/feart.2021.653395>`_
 8. `Li C, Yin H, Wu C, et al. 2021. Calibration of the discrete element method and modelling of shortening experiments. Frontiers in Earth Science, 9: 636512. <https://doi.org/10.3389/feart.2021.636512>`_
-9. `Wu Z, Li C, Yin H, et al. 2021. Influence of regional erosion and sedimentary loading on fault activities in active fold-thrust belts: Insights from discrete element simulation and the southern and central Longmen Shan fold-thrust belt. Frontiers in Earth Science, 9: 636512. <https://doi.org/10.3389/feart.2021.659682>`_
-10. `Li C, Yin H, Wu Z, et al. 2021. Effects of salt thickness on the structural deformation of foreland fold-and-thrust belt in the Kuqa Depression, Tarim Basin: Insights from discrete element models. Frontiers in Earth Science, 9: 655173. <https://doi.org/10.3389/feart.2021.659682>`_
+9. `Wu Z, Li C, Yin H, et al. 2021. Influence of regional erosion and sedimentary loading on fault activities in active fold-thrust belts: Insights from discrete element simulation and the southern and central Longmen Shan fold-thrust belt. Frontiers in Earth Science, 9: 659682. <https://doi.org/10.3389/feart.2021.659682>`_
+10. `Li C, Yin H, Wu Z, et al. 2021. Effects of salt thickness on the structural deformation of foreland fold-and-thrust belt in the Kuqa Depression, Tarim Basin: Insights from discrete element models. Frontiers in Earth Science, 9: 655173. <https://doi.org/10.3389/feart.2021.655173>`_
 11. `Chen J, He D, Tian F, et al. 2022. Control of mechanical stratigraphy on the stratified style of strike-slip faults in the central Tarim Craton, NW China. Tectonophysics, 830, 229307. <https://doi.org/10.1016/j.tecto.2022.229307>`_
 12. `李长圣, 尹宏伟, 徐雯峤, 等. 2022. 基于离散元的挤压构造定量分析与模拟. 大地构造与成矿学, 46(04): 645-661. <https://doi.org/10.16539/j.ddgzyckx.2022.04.001>`_
 13. `Wang M, Wang M, Feng W, et al. 2022. Influence of surface processes on strain localization and seismic activity in the Longmen Shan fold-and-thrust belt: Insights from discrete-element modeling. Tectonics, 41, e2022TC007515. <https://doi.org/10.1029/2022TC007515>`_
@@ -49,8 +49,8 @@
 27. `王帅杰,颜丹平,周志成,等.2025.基于离散元数值模拟的雪峰山前陆褶皱冲断带齐岳山分界断裂性质与形成过程.现代地质,39(01):18-30. <https://doi.org/10.19657/j.geoscience.1000-8527.2024.126>`_
 28. `Zhou C, He J, Su H, et al. 2025. Discrete element modeling of the structural vergence beneath intermediate décollements: Implications for along-strike variations in the Zagros Simply Folded Belt. GSA Bulletin. <https://doi.org/10.1130/B37988.1>`_
 29. `Ma H, Wang M. 2025. Structural control of induced seismicity in the Weiyuan anticline, southwestern Sichuan foreland thrust belt, China. Tectonics, 44, e2024TC008617. <https://doi.org/10.1029/2024TC008617>`_
-30. `王永刚,李晨曦,黄洁,等.鄂尔多斯盆地西缘南段银洞子地区构造变形机制及动力学成因分析[J/OL].地质科学,1-18[2026-05-23]. <https://link.cnki.net/urlid/11.1937.P.20260413.0935.002.>`_
-31. `马欢朋,黄涵宇,何登发,等.先存构造对盆-山边界构造演化的数值模拟分析:以川东南-湘鄂西褶皱冲断带为例[J/OL].地质学报,1-18[2026-05-23]. <https://doi.org/10.19762/j.cnki.dizhixuebao.2025322.>`_
+30. `王永刚,李晨曦,黄洁,等.鄂尔多斯盆地西缘南段银洞子地区构造变形机制及动力学成因分析[J/OL].地质科学,1-18[2026-05-23]. <https://link.cnki.net/urlid/11.1937.P.20260413.0935.002>`_
+31. `马欢朋,黄涵宇,何登发,等.先存构造对盆-山边界构造演化的数值模拟分析:以川东南-湘鄂西褶皱冲断带为例[J/OL].地质学报,1-18[2026-05-23]. <https://doi.org/10.19762/j.cnki.dizhixuebao.2025322>`_
 32. 宋亮,李长圣,范昱林,等.先存断层对准噶尔盆地西北缘哈山构造带变形的影响:来自离散元数值模拟的启示[J].东华理工大学学报(自然科学版),2025,48(06):563-573.
 33. 赵佳琦,程晓敢,陈维力,等.库车坳陷克拉苏构造带中段盐下逆掩推覆带特征与数值模拟[J].地球科学,2026,51(01):317-328.
 34. 罗浩渝,杨克基,申林,等.库车坳陷北部构造带分段差异变形及其主控因素[J].地质科学,2025,60(03):619-634.
@@ -79,9 +79,9 @@
 2. `李长圣，尹宏伟*. 2017. 滑脱层强度对挤压构造的影响:离散元数值模拟. 中国地球科学联合学术年会论文集. <http://t.cn/E6k57Mg>`_   
 3. 李长圣, 尹宏伟*, 吴珍云, et al. 2018. 盐层厚度对塔里木盆地库车坳陷构造差异演化的影响:来自地震剖面和离散元数值模拟的启示. 第一届构造地质学与地球动力学青年学术论坛，昆明.  
 4. `李长圣, 尹宏伟*, 张佳星, 等. 2018. 琼东南盆地基底断层性质对凹陷沉积模式的影响：基于离散元数值模拟的认识. 中国地球科学联合学术年会论文集, 北京. <http://t.cn/AiY2NMGq>`_  
-5. 吴珍云*, 李长圣, 汪伟. 2019. 剥蚀及区域沉积负载对盆山耦合带断裂活动性影响的实验模拟研究-以龙门山褶皱冲断带为例.第二届构造地质学与地球动力学青年术论坛.南京.  
-6. 杨庚兄, 尹宏伟*, 汪伟, 等. 2019. 塔里木盆地玛扎塔格构造带深层构造分析.第二届构造地质学与地球动力学青年术论坛.南京.  
-7. `李长圣, 尹宏伟*, 吴珍云, 等. 2019. 同构造沉积对库车坳陷盐构造变形演化及应力应变分布的影响.第二届构造地质学与地球动力学青年术论坛.南京. <https://geovbox.com/blog/201903/>`_  
+5. 吴珍云*, 李长圣, 汪伟. 2019. 剥蚀及区域沉积负载对盆山耦合带断裂活动性影响的实验模拟研究-以龙门山褶皱冲断带为例.第二届构造地质学与地球动力学青年学术论坛.南京.  
+6. 杨庚兄, 尹宏伟*, 汪伟, 等. 2019. 塔里木盆地玛扎塔格构造带深层构造分析.第二届构造地质学与地球动力学青年学术论坛.南京.  
+7. `李长圣, 尹宏伟*, 吴珍云, 等. 2019. 同构造沉积对库车坳陷盐构造变形演化及应力应变分布的影响.第二届构造地质学与地球动力学青年学术论坛.南京. <https://geovbox.com/blog/201903/>`_  
 8. `李长圣*, 余一欣, 周心怀, 等. 2019. 基底岩层强度对东海陆架盆地构造特征和演化的影响, 中国地球科学联合学术年会论文集, 北京. <http://t.cn/A6yeiXQz>`_  
 9. `Wang M*, Yan B, Jiang D, et al. 2019. Preexisting basin stratigraphic architecture control on geometry and evolution of the western Sichuan Cenozoic foreland basin: structural analysis and numerical modeling. American Geophysical Union Fall Meeting, San Francisco, California, USA. <https://agu.confex.com/agu/fm19/meetingapp.cgi/Paper/567189>`_  
 10. `李长圣. 2021. 用于构造变形研究的离散元数值模拟软件ZDEM：理论、软件与应用. **第八届“国产应用软件”专题论坛 | CCF HPC China**, 珠海，2021-10-23. <https://geovbox.com/blog/20211019/>`_

@@ -24,7 +24,7 @@
   :width: 60%
   :align: center
   
-  **球高度随时间的变化，比萨斜塔离散元模拟试验。** 
+  **离散元求解流程** 
   
 离散元的求解实际上是迭代计算颗粒位移和受力， 可以概括为两部分，
 如 `Fig 7.2`_ 所示。第一步，已知的颗粒所受合力和合力矩，由牛顿第二定律更新每个颗粒的位
@@ -33,4 +33,4 @@
 颗粒相互作用，颗粒仅受重力作用，实际这里需要计算颗粒间的相互作用力）计算颗粒间的
 接触力，进而得到所有颗粒受到的合力与合力矩。反复执行这两个步骤，直到计算结束。
 
-.. [Zhao2015] Zhao G-F (2015) High performance computing and the discrete element model: opportunity and challenge. Elsevier, 
+.. [Zhao2015] Zhao G-F (2015) High performance computing and the discrete element model: opportunity and challenge. ISTE Press / Elsevier.

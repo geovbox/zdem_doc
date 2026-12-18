@@ -30,7 +30,7 @@
 
     #. 使用方便
 
-       登陆 `并行超算云 <https://geovbox.com/hpc/>`_ ，既可使用。
+       登陆 `并行超算云 <https://geovbox.com/hpc/>`_ ，即可使用。
 
 
     #. 使用门槛低

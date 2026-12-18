@@ -38,9 +38,9 @@ range
 
 ::
 
-    #圈定一个椭圆范围，指定椭圆中心和a,b ( 2e-2, 0.0)  3e-2, 0.0 
+    #圈定一个椭圆范围，指定椭圆中心 ( 2e-2, 0.0) 和 a=3e-2, b=1e-2
     #将该范围内的颗粒的摩擦系数设置为0.0
-    PROP fric 0.0 range ellipse ( 2e-2, 0.0)  3e-2, 0.0 
+    PROP fric 0.0 range ellipse ( 2e-2, 0.0)  3e-2, 1e-2
 
 4. 使用变量 ``{left} {right} {bottom} {top}``
 
@@ -64,19 +64,19 @@ range
 使用 ``AND`` ``OR``
 -------------------
 
-- ``AND`` 并
+- ``AND`` 且（交集）
 
 ::
 
     #颗粒在矩形X()Y()并且在GROUP中，才设置为红色
     prop color red range X (<float> <float>), Y (<float> <float>) AND GROUP <str> 
 
-- ``OR`` 或
+- ``OR`` 或（并集）
 
 ::
 
     #颗粒在矩形X()Y()或者在GROUP中，都设置为红色
-    prop coloe red range X (<float> <float>), Y (<float> <float>) OR GROUP <str>
+    prop color red range X (<float> <float>), Y (<float> <float>) OR GROUP <str>
 
 :实例:
 

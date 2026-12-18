@@ -24,7 +24,7 @@ PROP fric 0.3
 PROP COLOR red         range y    0.0   500.0
 PROP COLOR blue        range y  500.0  1000.0
 PROP COLOR mg          range y 1000.0  1500.0
-PROP COLOR mg          range y 1500.0  2000.0
+PROP COLOR black       range y 1500.0  2000.0
 
 WALL id 0 fric 0.3
 WALL id 1 fric 0.3

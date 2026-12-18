@@ -161,7 +161,7 @@
                         |-- *.out
                     |-- ps
                        |-- *.ps
-                    |-- tmp
+                    |-- Tmp
                         |-- *.grd
                     |-- *.jpg
                 |-- all_0000006000_ini.dat
@@ -179,7 +179,7 @@
 实例
 ----
 
-1. ``sbatch jobs1.sh`` 提交，将完成 :ref:`add_del_process` 1和2
+1. ``sbatch job1.sh`` 提交，将完成 :ref:`add_del_process` 1和2
 2. **此步最关键!** 新建datass文件夹，将需要处理的dat复制到datass文件夹，完成 :ref:`add_del_process` 3。完成此步后，目录结构：
 
     ::
@@ -221,7 +221,7 @@
                 |-- all_0000058000_ini.dat
                 |-- all_0000078000.dat
                 |-- all_0000108000.dat
-3. ``sbatch jobs2.sh`` 提交，将完成 :ref:`add_del_process` 4和5。等待计算完成，生成的应力应变图见 ``./datass/ss/*jpg`` 。
+3. ``sbatch job2.sh`` 提交，将完成 :ref:`add_del_process` 4和5。等待计算完成，生成的应力应变图见 ``./datass/ss/*jpg`` 。
 
 .. figure:: strainstressShear250.png
   :width: 60%
