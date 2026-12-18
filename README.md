@@ -1,13 +1,13 @@
 # ZDEM 2.x 手册
 
 [![Deploy](https://github.com/geovbox/zdem_doc/actions/workflows/deploy.yml/badge.svg)](https://github.com/geovbox/zdem_doc/actions/workflows/deploy.yml)
-[![Documentation version](https://img.shields.io/badge/版本-v2.x-blue.svg)](https://docs.geovbox.com/2.x/)
+[![Documentation version](https://img.shields.io/badge/版本-v2.x-blue.svg)](https://doc.geovbox.com/2.x/)
 ![Repository size](https://img.shields.io/github/repo-size/geovbox/zdem_doc)
 [![Sphinx](https://img.shields.io/badge/Powered%20by-Sphinx-orange.svg)](http://www.sphinx-doc.org/)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc/4.0/deed.zh)
 
-[在线阅读](https://docs.geovbox.com/2.x/) |
-[PDF 下载](https://docs.geovbox.com/2.x/zdem_doc.pdf) |
+[在线阅读](https://doc.geovbox.com/2.x/) |
+[PDF 下载](https://doc.geovbox.com/2.x/zdem_doc.pdf) |
 [文档源码](https://github.com/geovbox/zdem_doc) |
 [ZDEM 官方网站](https://geovbox.com)
 
@@ -15,7 +15,7 @@
 
 欢迎来到 [ZDEM](https://geovbox.com/) 的世界，`ZDEM` 是一个用于构造模拟的二维离散元软件。
 
-本项目开始于2019年初，由[李长圣](https://geovbox.com/lichangsheng/)维护的 `ZDEM` 手册，即可以作为日常参考，也可以作为离散与的入门读物。希望通过阅读本手册，能够让用户尽快掌握 `ZDEM` 的使用方法。
+本项目开始于2019年初，由[李长圣](https://geovbox.com/lichangsheng/)维护的 `ZDEM` 手册，即可以作为日常参考，也可以作为离散元的入门读物。希望通过阅读本手册，能够让用户尽快掌握 `ZDEM` 的使用方法。
 
 ## 相关链接
 
@@ -23,31 +23,41 @@
 - 手册：https://doc.geovbox.com/
 
 ## 环境配置
-	```
-	pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-	```
+
+```bash
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
+依赖版本与 `environment.yml`（CI 使用）保持一致：Sphinx < 8、sphinx-design 0.5.0、sphinx_rtd_theme < 3。
 
 ## 编译生成文档
 
 - 网页版
-	```
-	$ make html
-	$ firefox build/html/index.html&
-	````
-- PDF版
-	```
-	$ make latexpdf
-	$ evince build/latex/vbox_doc.pdf&
-	```
+
+  ```bash
+  make html          # 输出到 build/html/，线上部署使用 make dirhtml
+  firefox build/html/index.html &
+  ```
+
+- PDF版（需要 [tectonic](https://tectonic-typesetting.github.io/)，与 CI 一致）
+
+  ```bash
+  make pdf
+  evince build/zdem_doc.pdf &
+  ```
+
+  也可以用本机的 XeLaTeX：`make latexpdf`，输出为 `build/latex/zdem_doc.pdf`。
+
 - 详细过程见 https://github.com/geovbox/zdem_doc/wiki
 
 ## 版本说明
 
-- 在线阅读： https://doc.geovbox.com
+- 在线阅读： https://doc.geovbox.com/2.x/
+- PDF 下载： https://doc.geovbox.com/2.x/zdem_doc.pdf
 
 文档的维护可以通过如下方式：
 
-#. 发送相关建议或投稿至 `sheng0619@163.com`
+- 发送相关建议或投稿至 `sheng0619@163.com`
 
 ## 致谢
 

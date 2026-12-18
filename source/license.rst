@@ -8,7 +8,7 @@
 
 ``2021-06-17 用户使用ZDEM 2.1，默认同意本协议。``
 
-``ZDEM 2.0`` 是一个用于构造变形研究的二维离散元软件。采用C语言编写，基于OpenMP实现并行计算，主要用于构造变形数值模拟，补充构造物理沙箱实验在应力应变及材料选取上的局限性，为构造变形研究提供一种新的方法。
+``ZDEM 2.2`` 是一个用于构造变形研究的二维离散元软件。采用C语言编写，基于OpenMP实现并行计算，主要用于构造变形数值模拟，补充构造物理沙箱实验在应力应变及材料选取上的局限性，为构造变形研究提供一种新的方法。
 
 用户 ``发表论文、作会议报告`` 时，须注明数值模拟使用了 ``ZDEM``，并按照以下示例致谢并引用相关文献。
 
@@ -30,7 +30,7 @@
     
     ::
 
-        The authors acknowledge Beijng PARATERA Tech CO.,Ltd. for providing HPC resources that have contributed to the research results reported within this paper. URL: https://paratera.com/
+        The authors acknowledge Beijing PARATERA Tech CO.,Ltd. for providing HPC resources that have contributed to the research results reported within this paper. URL: https://paratera.com/
 
 
 
