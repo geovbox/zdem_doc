@@ -64,8 +64,10 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 
 ## 注意事项
 
+- zdemss 的环境变量路径（T6 分区）统一为 `export PATH=/public1/home/sch3726/bin:$PATH`，`strainstress/set/index.rst` 和各 job*.sh 要保持一致。
+
 - **命令关键字、命令行选项以 ZDEM 程序的实际实现为准**：发现疑似拼写错误时，先问作者再改，不要直接“纠正”。
-  已确认：gline 用 `CRATIO`，zdem 用 `--strain-stress`。待确认：zdemss 的 `--showlable`（是否其实是 `--showlabel`）。
+  已确认：gline 用 `CRATIO`，zdem 用 `--strain-stress`，zdemss 用 `--showlabel`。
 
 ## 待办（后续修复）
 
@@ -74,8 +76,6 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
     `PLOT`（`PLOT hist 2 1`）、`DRAW`（`DRAW INTERVAL 200, bfill wall`）
   - `SET` 参数：`frac`、`damp lsm`、`save`（set.rst 写的是 `sav`，ex8 脚本用的是 `save`）、`disk hex` / `disk 0`（set.rst 只写了 on/off）
   - `GEN grid idmin ...`（gen.rst 只写了 `GEN NUM`）
-- zdemss 环境变量路径不一致：`strainstress/set/index.rst` 写 `/public1/home/sch3726/bin`（T6 分区），
-  而 `strainstress/*/job*.sh` 写 `/public1/home/sc80502/bin`，需要作者确认正确路径。
 - 待作者确认：wall.rst 写“墙为一个射线，射线仅左边受力”，与 updatelog V2.1 的“墙默认为双面受力墙”矛盾，暂时不改。
 - 待作者确认：license.rst 的协议标题仍是“ZDEM 2.1 用户使用协议 / 2021-06-17”（属于协议文本，没有随版本号改动）。
 - 手册版本号统一为 2.2：修改 `conf.py` 的 `version`/`rst_prolog`、`index.rst` 标题、`license.rst` 正文，并在 `updatelog.rst` 中补充记录。

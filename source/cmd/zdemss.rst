@@ -30,7 +30,7 @@ zdemss
     打印帮助信息
 ``--showcolorbar`` ON/OFF    
     绘制颜色条，默认ON
-``--showlable`` ON/OFF/abc   
+``--showlabel`` ON/OFF/abc   
     绘制子图标签，默认OFF，其中abc只给子图命名为abc
 
 ``--strainvol`` ON/OFF       

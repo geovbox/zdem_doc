@@ -15,7 +15,7 @@ source /public1/soft/modules/module.sh
 source /public1/soft/other/module_GMT.sh
 module load GMT_5.4.5
 
-export PATH=/public1/home/sc80502/bin:$PATH
+export PATH=/public1/home/sch3726/bin:$PATH #T6分区
 
 time srun -n 1 zdem push_add_del.py
 time srun -n 1 zdem2jpg --dir=./data
