@@ -5,7 +5,7 @@ channels:
 dependencies:
   - gawk
   - myst-parser
-  - sphinx>=5,<8
+  - sphinx>=7.4,<8
   - sphinx-copybutton
   - sphinx-design=0.5.0
   - sphinx_rtd_theme<3

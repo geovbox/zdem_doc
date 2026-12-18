@@ -66,6 +66,8 @@
 % 封面页
 \renewcommand{\maketitle}{%
     \pdfbookmark[0]{封面}{cover}
+    % 封面不生成页面锚点：封面之后页码重新从 1 开始，否则 hyperref 会重复定义 page.1
+    \begingroup\hypersetup{pageanchor=false}
     \begin{titlepage}
     \centering
     \vspace*{6cm}
@@ -74,6 +76,7 @@
     \href{\ZDEMURL}{\Large{\ZDEMDOCAUTHOR}} \\
     \Large{\today}	\\
     \end{titlepage}
+    \endgroup
 }
 
 % 空白页
@@ -162,3 +165,11 @@
   {\boxmaxdepth\z@ \splitmaxdepth\z@}
   {}{\PackageWarningNoLine{zdem_style}{failed to patch framed (split)}}
 \makeatother
+
+% 排版警告阈值（make pdf 应当没有警告）：
+% 1. 长代码块跨页时，Sphinx 用 \vsplit 切分带边框的盒子，切出的部分必然是
+%    Underfull \vbox（badness 10000），属于正常现象。只在代码块内放宽 \vbadness。
+\AddToHook{env/sphinxVerbatim/begin}{\vbadness=10000\relax}
+% 2. 中文段落里夹着较长、不可断开的行内代码时，前一行只能拉宽间距（Underfull \hbox）。
+%    检查过版面，效果可以接受，所以不再报告；文字超出版心的 Overfull \hbox 仍会报告。
+\hbadness=10000

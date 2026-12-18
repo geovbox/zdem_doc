@@ -132,8 +132,11 @@ latex_elements = {
                             \tableofcontents
                             \cleardoublepage''',
     'passoptionstopackages': r'\PassOptionsToPackage{dvipsnames, svgnames}{xcolor}',
+    # iconpackage=none：不在提示框标题前加 FontAwesome 图标。xdvipdfmx 无法为
+    # FontAwesome 字体生成 ToUnicode 映射（会产生警告，复制文字时图标变成乱码）
     'sphinxsetup': r'''VerbatimColor={named}{Lavender},
                        VerbatimBorderColor={named}{Silver},
+                       iconpackage=none,
                        ''',
     'fncychap'  : '',   # use default chapter style from ctex
     'babel'     : '',

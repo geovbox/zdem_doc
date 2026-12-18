@@ -40,7 +40,10 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 ```
 
 改完以后的“测试”：用 `make dirhtml` 构建，要求 **0 个 WARNING**（Makefile 已带 `-n` nitpicky）。
-改了数学公式或表格时，再跑一次 `make pdf`，然后在日志里 grep `Missing character`，结果应该是空的。
+改了数学公式、表格、图片或 LaTeX 样式时，再跑一次 `make pdf`，要求日志中 **0 个 warning**（`grep -ci warning` 的结果为 0）。
+  - 已处理过的几类：数学公式中的 Unicode 希腊字母（缺字）、JPEG 的 Exif/JFIF 分辨率不一致（用无损方式删除 Exif 段，不要重新压缩）、
+    FontAwesome 图标（conf.py 中 `iconpackage=none`）、封面造成的 `@page.1` 重复（封面里设置 `pageanchor=false`）、
+    代码块跨页产生的 Underfull \vbox 和松散行产生的 Underfull \hbox（在 `zdem_style.sty` 末尾调整了阈值；Overfull 仍会报告，必须修复）。
 验证 PDF 时要用**全新的 BUILDDIR**（例如 `make pdf BUILDDIR=/tmp/xxx`）。如果复用 dirhtml 留下的 doctrees 缓存，Sphinx 不会重新解析 gallery 等页面，LaTeX builder 下才会出现的错误就被掩盖了。
 
 ### 两种 PDF 构建方式
@@ -69,7 +72,7 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 
 ## 依赖版本（有意锁定）
 
-- `sphinx-design==0.5.0`，因此 `sphinx>=5,<8`。gallery.tmpl 用的是旧的 `+++` 卡片页脚语法，0.5.0 下没有警告；
+- `sphinx-design==0.5.0`，因此要求 `sphinx<8`；conf.py 中 `sphinxsetup` 的 `iconpackage` 选项要求 `sphinx>=7.4`。gallery.tmpl 用的是旧的 `+++` 卡片页脚语法，0.5.0 下没有警告；
   以后如果升级 sphinx-design（≥0.6 会提示 `design.card_legacy`），要同时把 `+++` 改成 `card-footer`。
 - `sphinx_rtd_theme<3`：layout.html 的 `sidebartitle` 块用到了 2.x 的 `theme_display_version`。
 - `requirements.txt` 和 `environment.yml` 要保持一致，CI 两个都会安装。
