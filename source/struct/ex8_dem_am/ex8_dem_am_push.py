@@ -22,7 +22,7 @@ SET GRAVITY ( 0.0,  -10.0 )
 SET  stepbar 10000
 HIST ID 1 INTERVAL 1000 , kinetic
 HIST ID 2 INTERVAL 1000 , step
-PLOT  2 1
+PLOT hist 2 1
 
 SET damp lsm 0.04
 PROP fric 0.30 

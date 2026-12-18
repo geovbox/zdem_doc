@@ -30,7 +30,7 @@ zdem
     配合-s选项，设置左边墙ID，该墙左边颗粒均会被删除。如果颗粒被挤出到左边墙之外，需要设置该参数。
 ``--rightwallid`` ID
     配合-s选项，设置右边墙ID，该墙右边颗粒均会被删除。如果颗粒被挤出到右边墙之外，需要设置该参数。
-``-s``, ``--strin-stress``  DataDir 
+``-s``, ``--strain-stress``  DataDir 
     计算应力应变
     从DataDir读取数据，将应力应变输出到DataDir/ss目录
 ``-v``, ``--version``
