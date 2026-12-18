@@ -99,6 +99,7 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 
 - **命令关键字、命令行选项以 ZDEM 程序的实际实现为准**：发现疑似拼写错误时，先问作者再改，不要直接“纠正”。
   已确认：gline 用 `CRATIO`，zdem 用 `--strain-stress`，zdemss 用 `--showlabel`。
+  已确认：命令只识别前三个字母（建议全拼）；`BOX` 的 `HEIGHT` 是上边界 y 坐标（不是高度），kn/ks/fric 是研究范围边界的参数、可省略（默认值均为 0.0）；颗粒超出研究范围时程序报错退出；`IMPLE` 的 `save` 会生成 `.sav` 文件。
 - PDF/zip 文件名由 Makefile 的 `DOCNAME = zdem_doc` 决定，`conf.py` 的 `latex_documents`、`menu_links` 和 `deploy.yml` 要与它保持一致。
 - `layout.html` 曾在 HTML 注释中携带 gitalk 的 clientSecret（注释也会输出到每个页面）。不要在模板里写任何密钥。
 - `gallery.tmpl` 中的 `script` 分支是从 GMT_docs 继承来的（依赖 `gmtplot-<md5>` 标签），本项目没有用到；新增图库条目请用 `image` + `target`。
@@ -127,8 +128,8 @@ make dirhtml BUILDDIR=/tmp/xxx             # 构建到仓库外，不污染工�
 ## 待办（后续修复）
 
 - 命令参考缺文档：以下命令或参数在示例脚本中用到了，但 `source/cmd/` 里没有对应说明，需要补页或补选项：
-  - 命令：`BOX`（几乎所有示例都用）、`STOP`、`SAV`（如 `SAV initxyr.sav`）、`HIST`（`HIST ID 1 INTERVAL 1000 , kinetic`）、
-    `PLOT`（`PLOT hist 2 1`）、`DRAW`（`DRAW INTERVAL 200, bfill wall`）
+  - 命令：`HIST`（`HIST ID 1 INTERVAL 1000 , kinetic`）、`PLOT`（`PLOT hist 2 1`）、`DRAW`（`DRAW INTERVAL 200, bfill wall`）
+    （`BOX`、`STOP`、`SAV` 已补：`cmd/box.rst`、`cmd/stop.rst`、`cmd/sav.rst`）
   - `SET` 参数：`frac`、`damp lsm`、`save`（set.rst 写的是 `sav`，ex8 脚本用的是 `save`）、`disk hex` / `disk 0`（set.rst 只写了 on/off）
   - `GEN grid idmin ...`（gen.rst 只写了 `GEN NUM`）
 - 待作者确认：wall.rst 写“墙为一个射线，射线仅左边受力”，与 updatelog V2.1 的“墙默认为双面受力墙”矛盾，暂时不改。

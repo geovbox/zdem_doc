@@ -11,6 +11,8 @@ imple
 
    IMPLE WALL ID <int> xmove <float> print <float> ps <float> save <float>
 
+其中 ``save`` 表示每挤压该距离保存一次计算节点（ ``.sav`` 文件，见 :doc:`sav` ），可用 :doc:`restore` 从该节点恢复计算。
+
 :实例:
 
 ::

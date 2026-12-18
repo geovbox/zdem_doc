@@ -13,7 +13,7 @@
 比如， ``bal[l] id=<int> X=<float> Y=<float>`` ：
 
 - ``<int>`` 是必须的，使用时需要用具体数字代替
-- ``[l]`` 是可选的，实际使用时可以省略
+- ``[l]`` 是可选的，实际使用时可以省略（命令只识别前三个字母，建议使用全拼）
 
 **按功能分类**
 
@@ -40,6 +40,10 @@
   - :doc:`start` : 开始一个新的计算
   - :doc:`restore` : 从某个计算节点恢复，继续计算
   - :doc:`load` : 从坐标文件 ``xyr.dat`` 文件中读取颗粒坐标和半径，并生成这些颗粒。
+
+- 研究范围
+
+  - :doc:`box` ：设置研究范围
 
 - 颗粒生成
 
@@ -71,6 +75,11 @@
   - :doc:`cyc` ：设置迭代步数
   - :doc:`imple` ：设置挤压距离
 
+- 保存与结束
+
+  - :doc:`sav` ：保存当前计算节点为 ``.sav`` 文件，可用 :doc:`restore` 恢复
+  - :doc:`stop` ：计算停止，结束脚本
+
 
 .. raw:: latex
 
@@ -83,6 +92,7 @@
 
    ball
    bond
+   box
    convert
    cyc
    del
@@ -97,8 +107,10 @@
    prop
    range
    restore
+   sav
    set
    start
+   stop
    wall
    zdem
    zdemss
