@@ -33,7 +33,7 @@ jobs:
         run: make dirhtml
 
       - name: Deploy for preview
-        uses: peaceiris/actions-gh-pages@068dc23d9710f1ba62e86896f84735d869951305
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453
         with:
           # personal token can be generated at https://github.com/settings/tokens,
           # and added to https://github.com/organizations/geovbox/settings/secrets/actions
