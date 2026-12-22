@@ -50,7 +50,7 @@ jobs:
           echo "Deploying version $version (update latest: $([ "$GITHUB_REF_TYPE" = tag ] && echo no || echo yes))"
 
       - name: Setup Micromamba
-        uses: mamba-org/setup-micromamba@v2.0.4
+        uses: mamba-org/setup-micromamba@v3.2.1
         with:
           environment-file: environment.yml
           cache-downloads: false
